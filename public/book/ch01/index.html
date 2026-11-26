@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="lesson.css">
   <link rel="expect" href="#bar" blocking="render">
 </head>
-<body>
+<body><a class="book-back" href="../" aria-label="العودة إلى فهرس الكتاب">الفهرس <span aria-hidden="true">←</span></a>
 <script src="../lib/engine.js"></script>
 <script src="../lib/math.js"></script>
 <script src="audio/ar/timings.js"></script>
@@ -158,24 +158,27 @@ const BEATS = [
       };
     },
   }], done, 'نشاط عملي') }],
-  ['review', 'خلاصة الدرس', (m, D) => {
+  ['review', 'خلاصة الوحدة السادسة', (m, D) => {
     const p = panel(0);
-    lessonHeading(p, 'أحسنت!', 'تذكّر المنازل العشرية', 130);
-    const labels = [
-      ['الآحاد', '١', '#f3e4bf'], ['الأعشار', '٢', '#d8ebe3'], ['الأجزاء من مائة', '٥', '#f7e2d8'],
+    lessonHeading(p, 'أحسنت!', 'الكسور العشرية: تذكّر', 105);
+    const rows = [
+      ['القيمة المنزلية', 'آحاد · أعشار · أجزاء من مائة'],
+      ['المقارنة', 'حاذِ الفاصلة وقارن من اليسار'],
+      ['الجمع', 'اجمع المنازل بعد محاذاة الفواصل'],
+      ['الطرح', 'اطرح مع الاستلاف عند الحاجة'],
+      ['المسائل', 'حدّد المطلوب ثم تحقّق من الإجابة'],
     ];
-    labels.forEach((it, i) => {
-      const x = 410 + i * 390;
-      const g = G(p, { x, y: 440, o: 0, s: .8 });
-      mk('rect', { x: -125, y: -82, width: 250, height: 160, rx: 18, fill: it[2], stroke: '#cbd8cf', 'stroke-width': 2 }, g);
-      T(g, it[0], { y: -37, size: 24, fill: COL.dim, anchor: 'middle' });
-      M(g, [it[1]], { y: 45, size: 59, fill: COL.chalk, anchor: 'middle' });
-      pop(g, .25 + i * .35);
-    });
-    M(p, ['١٫٢٥'], { x: 800, y: 690, size: 55, fill: COL.nat, anchor: 'middle' });
-    lessonLabel(p, 'الفاصلة تفصل الآحاد عن الأجزاء العشرية', 800, 758, COL.dim, 24);
+    rows.forEach(([a,b],i)=>{const y=265+i*108;lessonRect(p,310,y,980,78,i%2?'#fffdf7':'#e7f1e9',1,'#d7e0d8',13);lessonLabel(p,a,1010,y+50,COL.nat,25);lessonLabel(p,b,610,y+50,COL.chalk,24);});
   }],
 ];
+const unit6Extra=[
+  ['compare-order','مقارنة وترتيب الكسور العشرية',(m,D)=>{const p=panel(0);lessonHeading(p,'القسم الثاني','نقارن منزلةً منزلة',130);lessonLabel(p,'الآحاد',490,315,COL.dim,25);lessonLabel(p,'الأعشار',800,315,COL.dim,25);lessonLabel(p,'الأجزاء من مائة',1110,315,COL.dim,24);[['٢','٥','٠'],['٢','٣','٥']].forEach((row,r)=>row.forEach((v,c)=>{lessonRect(p,400+c*310,350+r*105,220,82,r===0?'#e7f1e9':'#fffdf7',1,'#cdd8cd',12);lessonLabel(p,v,510+c*310,407,COL.chalk,38)}));lessonLabel(p,'٢٫٥٠ أكبر من ٢٫٣٥',800,635,COL.nat,37);lessonLabel(p,'يمكن إضافة أصفار إلى يمين العدد دون تغيير قيمته',800,735,COL.dim,25)}, {ask:done=>quiz(BAND,[{id:'c6-compare',prompt:['أيهما أكبر: ٣٫٤ أم ٣٫٣٥؟'],build:choice([[$m('٣٫٤')],[$m('٣٫٣٥')],[$m('متساويان')]],0,['صحيح! ٣٫٤٠ أكبر من ٣٫٣٥.'],[['٣٫٤ = ٣٫٤٠، وهي الأكبر.'],['قارن الأعشار أولاً: ٤ أكبر من ٣.'],['ليسا متساويين؛ أضف صفراً إلى ٣٫٤.']])}],done,'تدرّب على المقارنة')}],
+  ['add-decimals','جمع الكسور العشرية',(m,D)=>{const p=panel(0);lessonHeading(p,'القسم الثالث','الفواصل تحت بعضها',135);lessonLabel(p,'الآحاد',470,320,COL.dim,23);lessonLabel(p,'الأعشار',760,320,COL.dim,23);lessonLabel(p,'أجزاء المائة',1050,320,COL.dim,23);lessonLabel(p,'١٫٢٥',1050,420,COL.nat,48);lessonLabel(p,'٠٫٧٠',1050,505,COL.chalk,48);mk('path',{d:'M835 535H1200',stroke:'#e5aa48','stroke-width':4},p);lessonLabel(p,'١٫٩٥',1050,620,COL.task,52);lessonLabel(p,'نضيف صفراً للمحافظة على محاذاة المنازل',800,735,COL.dim,26)}, {ask:done=>quiz(BAND,[{id:'c6-add',prompt:['احسب ١٫٢٥ + ٠٫٧٠.'],build:choice([[$m('١٫٩٥')],[$m('١٫٣٢')],[$m('١٫٩')]],0,['أحسنت! الفواصل متحاذية والناتج ١٫٩٥.'],[['١٫٢٥ + ٠٫٧٠ = ١٫٩٥.'],['اجمع كل منزلة مع نظيرتها.'],['الصفر في منزلة المائة مهم.']])}],done,'تدرّب على الجمع')}],
+  ['subtract-decimals','طرح الكسور العشرية',(m,D)=>{const p=panel(0);lessonHeading(p,'القسم الرابع','نرتب ثم نطرح',135);lessonLabel(p,'٥٫٠٠',1040,360,COL.nat,54);lessonLabel(p,'− ٢٫٣٥',1040,450,COL.chalk,50);mk('path',{d:'M805 485H1210',stroke:'#e5aa48','stroke-width':4},p);lessonLabel(p,'٢٫٦٥',1040,575,COL.task,56);lessonLabel(p,'أكمل المنازل بأصفار، واستلف عند الحاجة',800,710,COL.dim,26);lessonLabel(p,'التحقق: ٢٫٦٥ + ٢٫٣٥ = ٥٫٠٠',800,785,COL.chalk,27)}, {ask:done=>quiz(BAND,[{id:'c6-subtract',prompt:['احسب ٥٫٠٠ − ٢٫٣٥.'],build:choice([[$m('٢٫٦٥')],[$m('٣٫٣٥')],[$m('٢٫٧٥')]],0,['صحيح! الناتج ٢٫٦٥.'],[['٥٫٠٠ − ٢٫٣٥ = ٢٫٦٥.'],['تحقق بالجمع: ٣٫٣٥ + ٢٫٣٥ = ٥٫٧٠.'],['انتبه للاستلاف في الأجزاء من مائة.']])}],done,'تدرّب على الطرح')}],
+  ['decimal-applications','مسائل تطبيقية على الكسور العشرية',(m,D)=>{const p=panel(0);lessonHeading(p,'القسم الخامس','من المسألة إلى العملية',130);[['قلم','١٫٢٥ ريال'],['دفتر','٢٫٥٠ ريال'],['المجموع','٣٫٧٥ ريال']].forEach(([a,b],i)=>{let y=330+i*125;lessonRect(p,400,y,800,92,i===2?'#e7f1e9':'#fffdf7',1,'#d7e0d8',14);lessonLabel(p,a,970,y+58,i===2?COL.nat:COL.chalk,30);lessonLabel(p,b,600,y+58,COL.task,29)});lessonLabel(p,'نجمع لنعرف الثمن الكلي؛ ونطرح لإيجاد الباقي',800,760,COL.dim,25)}, {ask:done=>quiz(BAND,[{id:'c6-application',prompt:['ثمن القلم والدفتر معاً ٣٫٧٥ ريالات. إذا دفعت ٥ ريالات، فكم الباقي؟'],build:choice([[$m('١٫٢٥ ريال')],[$m('٠٫٧٥ ريال')],[$m('٣٫٧٥ ريال')]],0,['أحسنت! ٥٫٠٠ − ٣٫٧٥ = ١٫٢٥ ريال.'],[['اطرح مجموع المشتريات من المبلغ المدفوع.'],['هذا ليس الباقي؛ أعد الحساب.'],['المطلوب الباقي، لذا نطرح لا نجمع.']])}],done,'طبّق ما تعلمت')}],
+  ['decimal-test','اختبار الوحدة السادسة',()=>{}, {dur:0,ask:done=>quiz(BAND,[{id:'c6-test1',prompt:['ما العدد الأكبر: ٠٫٨ أم ٠٫٧٥؟'],build:choice([[$m('٠٫٨')],[$m('٠٫٧٥')],[$m('متساويان')]],0,['صحيح! ٠٫٨٠ أكبر من ٠٫٧٥.'],[['أضف صفراً: ٠٫٨٠ > ٠٫٧٥.'],['قارن الأعشار بعد إضافة صفر.'],['القيمتان مختلفتان.']])},{id:'c6-test2',prompt:['احسب ٢٫٣ + ١٫٤٥.'],build:choice([[$m('٣٫٧٥')],[$m('٣٫٤٥')],[$m('٣٫٧')]],0,['إجابة صحيحة: ٣٫٧٥.'],[['رتب الفواصل واجمع المنازل.'],['لا تنس الأعشار في العدد الأول.'],['أكمل العدد ٢٫٣ إلى ٢٫٣٠.']])},{id:'c6-test3',prompt:['احسب ٤٫٠٠ − ١٫٢٥.'],build:choice([[$m('٢٫٧٥')],[$m('٣٫٢٥')],[$m('٢٫٨٥')]],0,['صحيح! ٤٫٠٠ − ١٫٢٥ = ٢٫٧٥.'],[['تحقق بإضافة ١٫٢٥ إلى الناتج.'],['اطرح العددين بعد المحاذاة.'],['راجع الاستلاف.']])}],done,'اختبار الوحدة')}]
+];
+BEATS.splice(BEATS.findIndex(b=>b[0]==='review'),0,...unit6Extra);
 boot();
 </script>
 </body>
