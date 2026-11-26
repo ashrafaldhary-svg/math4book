@@ -1,0 +1,25 @@
+/* Project-specific Papermorph visual settings; the shared engine files remain unmodified. */
+:root {
+  --page: #f4f1e8;
+  --board: #fffdf7;
+  --panel: #ffffff;
+  --edge: #e3ddcf;
+  --chalk: #203b36;
+  --dim: #68786f;
+  --faint: #ccd6ce;
+  --task: #d99a32;
+  --quiz: #187c70;
+  --good: #27835d;
+  --bad: #c75f4b;
+  --on-fill: #ffffff;
+  --vignette: rgba(50, 73, 60, .05);
+  --rule: #ece8df;
+  --track: #e5e1d7;
+  --track-ask: #d3e9df;
+  --bar-edge: #eae6dc;
+  --hover: #f3f1eb;
+  --veil: #f4f1e8;
+  --math-font: "Tajawal", "Noto Sans Arabic", Arial, sans-serif;
+  color-scheme: light;
+}
+:root .stage { border-radius: 14px; }

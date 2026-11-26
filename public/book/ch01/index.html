@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="درس تفاعلي في الأجزاء من عشرة ومن مائة وكتابة الكسور العشرية، مستند إلى كتاب الرياضيات للصف الرابع.">
+  <title>الكسور العشرية — درس تفاعلي</title>
+  <link rel="stylesheet" href="../lib/engine.css">
+  <link rel="stylesheet" href="lesson.css">
+  <link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/math.js"></script>
+<script src="audio/ar/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, label: 6, title: 'الكسور العشرية', minutes: 5, language: 'ar' };
+Object.assign(COL, {
+  nat: '#187c70', whole: '#e5aa48', int: '#d87b5f',
+  rat: '#72ae97', irr: '#7b6c9a', real: '#96c5ae',
+});
+
+function lessonHeading(p, eyebrow, title, y = 155) {
+  T(p, eyebrow, { x: 800, y, size: 27, fill: COL.task, weight: 700, anchor: 'middle' });
+  T(p, title, { x: 800, y: y + 72, size: 50, fill: COL.chalk, weight: 700, anchor: 'middle' });
+}
+function lessonLabel(p, str, x, y, color = COL.dim, size = 25, anchor = 'middle') {
+  return T(p, str, { x, y, size, fill: color, anchor, weight: 600 });
+}
+function lessonRect(p, x, y, w, h, fill, opacity = 1, stroke = '#d7e0d8', radius = 9) {
+  return mk('rect', { x, y, width: w, height: h, rx: radius, fill, stroke, 'stroke-width': 2, opacity }, p);
+}
+
+const BEATS = [
+  ['intro', 'مرحباً بالكسور العشرية', (m, D) => {
+    const p = panel(0);
+    lessonHeading(p, 'الوحدة السادسة · الصف الرابع', 'الكسور العشرية', 190);
+    const ring = mk('circle', { cx: 800, cy: 590, r: 94, fill: '#e7f1e9', stroke: '#bbd8ca', 'stroke-width': 3 }, p);
+    const decimal = M(p, ['٠٫٣'], { x: 800, y: 613, size: 76, fill: COL.nat, anchor: 'middle', o: 0 });
+    show(ring, .2, .65); pop(decimal, .45);
+    const dot = mk('circle', { cx: 800, cy: 720, r: 7, fill: COL.task, opacity: 0 }, p);
+    show(dot, .8, .3); pulse(dot, 1.2, 1.6);
+    lessonLabel(p, 'الأعشار · الأجزاء من مائة · القيمة المنزلية', 800, 790, COL.dim, 25);
+  }],
+  ['tenths', 'الأجزاء من عشرة', (m, D) => {
+    const p = panel(0);
+    lessonHeading(p, 'الفكرة الأولى', 'الوحدة مقسّمة إلى عشرة أجزاء', 125);
+    const x0 = 150, y0 = 300, w = 72, gap = 13, h = 220;
+    for (let i = 0; i < 10; i++) {
+      const r = lessonRect(p, x0 + i * (w + gap), y0, w, h,
+        i < 3 ? '#65af99' : '#f8faf5', 0, i < 3 ? '#45977f' : '#becfc4', 7);
+      show(r, .25 + i * .045, .46, out);
+    }
+    lessonLabel(p, '٣ أجزاء من عشرة', 560, 610, COL.nat, 29);
+    M(p, [F('٣', '١٠'), ' = ', '٠٫٣'], { x: 1170, y: 418, size: 62, fill: COL.nat, anchor: 'middle' });
+    lessonLabel(p, 'الكسر العادي', 1080, 480, COL.dim, 22);
+    lessonLabel(p, 'الكسر العشري', 1290, 480, COL.dim, 22);
+    lessonLabel(p, 'كل جزء يساوي واحداً من عشرة', 1175, 600, COL.chalk, 25);
+  }],
+  ['check-tenths', 'تحقق سريع', () => {}, { dur: 0, ask: done => quiz(BAND, [{
+    id: 'c-tenths-03', prompt: ['لوّنّا ثلاثة أجزاء من عشرة. ما العدد العشري الذي يمثّلها؟'],
+    build: choice([[$m('٠٫٣')], [$m('٠٫٠٣')], [$m('٣')]], 0,
+      ['صحيح! ثلاثة أجزاء من عشرة تكتب ', $m(F('٣', '١٠')), ' وتساوي ', $m('٠٫٣'), '.'],
+      [null, ['٠٫٠٣ تعني ثلاثة أجزاء من مائة، لا من عشرة.'], ['٣ تعني ثلاث وحدات كاملة.']]),
+  }, {
+    id: 'c-hundredth-01', prompt: ['أي كسر يساوي جزءاً واحداً من مائة؟'],
+    build: choice([[$m(F('١', '١٠'))], [$m(F('١', '١٠٠'))], [$m(F('١٠', '١٠٠'))]], 1,
+      ['صحيح! جزء واحد من مائة هو ', $m(F('١', '١٠٠')), ' ويساوي ', $m('٠٫٠١'), '.'],
+      [['هذا واحد من عشرة، أي ', $m('٠٫١'), '.'], null, ['عشرة أجزاء من مائة تساوي واحداً من عشرة.']]),
+  }, {
+    id: 'c-place-125', prompt: ['كيف نكتب واحداً صحيحاً وخمسة وعشرين جزءاً من مائة؟'],
+    build: choice([[$m('١٫٢٥')], [$m('١٫٥')], [$m('١٫٠٢٥')]], 0,
+      ['أحسنت! الآحاد ١، والأعشار ٢، والأجزاء من مائة ٥؛ إذن العدد ', $m('١٫٢٥'), '.'],
+      [null, ['هذا يساوي واحداً وخمسة أعشار.'], ['العدد يتكون من منزلتين عشريتين فقط.']]),
+  }, {
+    id: 'c-write-068', prompt: ['اكتب ', $m(F('٦٨', '١٠٠')), ' على صورة عدد عشري.'],
+    build: blanks([{ parts: ['الإجابة: ', { box: '0.68' }], why: ['ثمانية وستون جزءاً من مائة تكتب ', $m('٠٫٦٨'), '.'] }]),
+  }], done, 'جرّب بنفسك') }],
+  ['hundredths', 'الأجزاء من مائة', (m, D) => {
+    const p = panel(0);
+    lessonHeading(p, 'الفكرة الثانية', 'شبكة المائة', 112);
+    const x0 = 175, y0 = 220, cell = 31, gap = 4;
+    for (let i = 0; i < 100; i++) {
+      const col = i % 10, row = Math.floor(i / 10);
+      const r = lessonRect(p, x0 + col * (cell + gap), y0 + row * (cell + gap), cell, cell,
+        i < 25 ? '#65af99' : '#f8faf5', 0, i < 25 ? '#45977f' : '#c7d5cc', 4);
+      show(r, .18 + i * .008, .25, out);
+    }
+    lessonLabel(p, 'كل مربع صغير جزء واحد من مائة', 1130, 285, COL.dim, 25);
+    M(p, [F('٢٥', '١٠٠'), ' = ', '٠٫٢٥'], { x: 1120, y: 430, size: 58, fill: COL.nat, anchor: 'middle' });
+    lessonLabel(p, 'عشرة أجزاء من مائة تساوي جزءاً من عشرة', 1110, 555, COL.chalk, 24);
+    lessonLabel(p, '١٠/١٠٠ = ١/١٠ = ٠٫١', 1110, 620, COL.task, 30);
+  }],
+  ['place-value', 'قراءة العدد العشري', (m, D) => {
+    const p = panel(0);
+    lessonHeading(p, 'الفكرة الثالثة', 'كل رقم له منزلة', 118);
+    const cols = [
+      { x: 330, label: 'الآحاد', digit: '١', color: '#f3e4bf' },
+      { x: 745, label: 'الأعشار', digit: '٢', color: '#d8ebe3' },
+      { x: 1160, label: 'الأجزاء من مائة', digit: '٥', color: '#f7e2d8' },
+    ];
+    for (let i = 0; i < cols.length; i++) {
+      const c = cols[i];
+      const box = lessonRect(p, c.x - 130, 360, 260, 150, c.color, 0, '#cdd8cd', 18);
+      show(box, .3 + i * .35, .5, back);
+      lessonLabel(p, c.label, c.x, 315, COL.dim, 25);
+      const digit = M(p, [c.digit], { x: c.x, y: 465, size: 76, fill: COL.chalk, anchor: 'middle', o: 0 });
+      pop(digit, .55 + i * .35);
+    }
+    T(p, '١٫٢٥', { x: 800, y: 650, size: 58, fill: COL.nat, font: MATH, weight: 700, anchor: 'middle' });
+    lessonLabel(p, 'واحد صحيح وخمسة وعشرون جزءاً من مائة', 800, 715, COL.dim, 24);
+  }],
+  ['fraction-forms', 'من الكسر إلى العدد العشري', (m, D) => {
+    const p = panel(0);
+    lessonHeading(p, 'مثال محلول', 'ننظر إلى المقام', 112);
+    lessonLabel(p, 'المقام ١٠٠: نكتب منزلتين بعد الفاصلة', 800, 270, COL.dim, 27);
+    M(p, [F('٦٨', '١٠٠'), ' = ', '٠٫٦٨'], { x: 800, y: 390, size: 64, fill: COL.nat, anchor: 'middle' });
+    const divider = mk('path', { d: 'M330 475H1270', stroke: '#dfe7df', 'stroke-width': 2 }, p);
+    show(divider, 1.2, .5);
+    lessonLabel(p, 'العدد الصحيح وثلاثة أجزاء من مائة', 800, 560, COL.dim, 25);
+    M(p, ['٣ ', F('٤', '١٠٠'), ' = ', '٣٫٠٤'], { x: 800, y: 675, size: 60, fill: COL.task, anchor: 'middle' });
+    lessonLabel(p, 'الصفر في منزلة الأعشار مهم', 800, 758, COL.chalk, 24);
+  }],
+  ['practice', 'نشاط شبكة المائة', () => {}, { dur: 0, ask: done => quiz(SCREEN, [{
+    id: 'p-paint-25', prompt: ['في شبكة المائة: لوّن خمسة وعشرين مربعاً، ثم اكتب العدد العشري الذي يمثّل الأجزاء الملوّنة.'],
+    build(body, api) {
+      const grid = h('div', 'paint-grid');
+      const cells = [];
+      const answer = h('input', 'paint-answer');
+      answer.type = 'text'; answer.inputMode = 'decimal'; answer.placeholder = '٠٫٢٥';
+      answer.setAttribute('aria-label', 'اكتب العدد العشري');
+      const note = h('p', 'paint-note', 'المربعات الملوّنة: ٠ من ١٠٠');
+      const chosen = new Set();
+      const update = () => { note.textContent = `المربعات الملوّنة: ${String(chosen.size).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])} من ١٠٠`; };
+      for (let i = 0; i < 100; i++) {
+        const b = h('button', 'paint-cell');
+        b.type = 'button'; b.setAttribute('aria-label', `المربع ${i + 1}`); b.setAttribute('aria-pressed', 'false');
+        b.onclick = () => {
+          if (chosen.has(i)) { chosen.delete(i); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }
+          else { chosen.add(i); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+          update();
+        };
+        grid.append(b); cells.push(b);
+      }
+      body.append(grid, note, answer);
+      const normalize = value => value.trim().replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٫،,]/g, '.');
+      return {
+        check() {
+          const ok = chosen.size === 25 && Math.abs(Number(normalize(answer.value)) - .25) < 1e-9;
+          api.grade(ok, ok ? ['ممتاز! خمسة وعشرون جزءاً من مائة تساوي ', $m('٠٫٢٥'), '.'] : 'تحقّق من عدد المربعات، ثم اكتب ٠٫٢٥ أو 0.25.');
+        },
+        reveal() { cells.forEach((b, i) => { b.classList.toggle('on', i < 25); b.setAttribute('aria-pressed', String(i < 25)); }); answer.value = '٠٫٢٥'; return ['خمسة وعشرون من مائة تساوي ', $m('٠٫٢٥'), '.']; },
+        lock() { cells.forEach(b => { b.disabled = true; }); answer.disabled = true; },
+        key(e) { if (e.key === 'Enter') return false; return false; },
+      };
+    },
+  }], done, 'نشاط عملي') }],
+  ['review', 'خلاصة الدرس', (m, D) => {
+    const p = panel(0);
+    lessonHeading(p, 'أحسنت!', 'تذكّر المنازل العشرية', 130);
+    const labels = [
+      ['الآحاد', '١', '#f3e4bf'], ['الأعشار', '٢', '#d8ebe3'], ['الأجزاء من مائة', '٥', '#f7e2d8'],
+    ];
+    labels.forEach((it, i) => {
+      const x = 410 + i * 390;
+      const g = G(p, { x, y: 440, o: 0, s: .8 });
+      mk('rect', { x: -125, y: -82, width: 250, height: 160, rx: 18, fill: it[2], stroke: '#cbd8cf', 'stroke-width': 2 }, g);
+      T(g, it[0], { y: -37, size: 24, fill: COL.dim, anchor: 'middle' });
+      M(g, [it[1]], { y: 45, size: 59, fill: COL.chalk, anchor: 'middle' });
+      pop(g, .25 + i * .35);
+    });
+    M(p, ['١٫٢٥'], { x: 800, y: 690, size: 55, fill: COL.nat, anchor: 'middle' });
+    lessonLabel(p, 'الفاصلة تفصل الآحاد عن الأجزاء العشرية', 800, 758, COL.dim, 24);
+  }],
+];
+boot();
+</script>
+</body>
+</html>
